@@ -26,6 +26,12 @@ if (HOROSCOPE.includes("\n") || HOROSCOPE.includes("\r")) {
   throw new Error("Horoscope must be a single line");
 }
 
+// The gate counts every byte, so a stray leading or trailing space would
+// both waste a character and read as sloppy in the entry.
+if (HOROSCOPE !== HOROSCOPE.trim()) {
+  throw new Error("Horoscope must not have leading or trailing whitespace");
+}
+
 const wordCount = HOROSCOPE.trim().split(/\s+/).length;
 if (wordCount > 20) {
   throw new Error(`Horoscope must be at most 20 words, got ${wordCount}`);
